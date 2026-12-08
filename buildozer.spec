@@ -43,6 +43,10 @@ android.minapi = 21
 # (str) Android NDK version to use
 android.ndk = 25b
 
+android.build_tools = 34.0.0
+android.skip_update = False
+
+
 # (bool) Use --private data storage (True) or --dir public storage (False)
 android.private_storage = True
 
