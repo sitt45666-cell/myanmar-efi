@@ -64,6 +64,12 @@ jobs:
           pip install --upgrade pip setuptools wheel
           pip install buildozer cython==0.29.36 virtualenv
 
+      - name: Setup Pre-installed Android SDK Build Tools
+        run: |
+          mkdir -p ~/.buildozer/android/platform
+          ln -s /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "build-tools;34.0.0" "platforms;android-33" || true
+
       - name: Build Android APK
         run: |
           buildozer -v android debug
